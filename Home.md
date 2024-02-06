@@ -15,3 +15,5 @@ At its core, iCalendar organizes calendar information into several components, e
 iCalendar uses a standardized date and time format based on the Gregorian calendar system, enabling consistent interpretation across diverse platforms. It supports recurring events and exceptions, allowing for the representation of complex scheduling patterns like daily meetings or bi-weekly appointments.
 
 Additionally, iCalendar supports the attachment of files or resources to calendar entries, enhancing the richness of scheduling data. This feature enables users to associate documents, images, or URLs with specific events or tasks, providing additional context or reference materials.
+
+The ENBREA ICS library provides classes for parsing iCalendar sources and building iCalendar outputs.

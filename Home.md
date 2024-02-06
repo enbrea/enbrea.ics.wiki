@@ -17,3 +17,11 @@ iCalendar uses a standardized date and time format based on the Gregorian calend
 Additionally, iCalendar supports the attachment of files or resources to calendar entries, enhancing the richness of scheduling data. This feature enables users to associate documents, images, or URLs with specific events or tasks, providing additional context or reference materials.
 
 The ENBREA ICS library provides classes for parsing iCalendar sources and building iCalendar outputs.
+
+## Reading from iCalendar sources
+
++ The [IcsReader](../blob/main/src/IcsReader.cs) class implements an iCalendar reader that parses a stream of iCalendar-formatted data.
+
+## Generating iCalendar outputs
+
++ The [IcsWriter](../blob/main/src/IcsWriter.cs) class implements a iCalendar writer that generates iCalendar-formatted streams.	

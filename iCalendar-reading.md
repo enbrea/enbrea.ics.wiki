@@ -12,7 +12,7 @@ CREATED:20220526T023030Z
 LAST-MODIFIED:20220526T023030Z
 DTSTAMP:20220526T023030Z
 SUMMARY:Winterferien 2022 Berlin
-CATEGORIES:Ferien,Berlin
+CATEGORIES:Holidays,Berlin
 DTSTART;VALUE=DATE:20220129
 DTEND;VALUE=DATE:20220206
 URL:http://www.beispiel.de
@@ -31,10 +31,10 @@ using var strReader = new StreamReader("c:\\input.ics");
 // Create iCalendar reader
 var icsReader = new IcsReader(strReader);
 
-// For each iCalendar instance...
+// Parse all calendars
 foreach (var icsCalendar in icsReader.Read())
 {
-	// and for each event of the iCalendar instance write data to console
+	// Iterate through all events
 	foreach (var icsEvent in icsCalendar.EventList)
 	{
 		Console.WriteLine($"UID: {icsEvent.Uid.Value}");
@@ -43,4 +43,44 @@ foreach (var icsCalendar in icsReader.Read())
 		Console.WriteLine($"DTEND: {icsEvent.End.ValueAsDateTime}");
 	}
 }
+```
+
+For large files or server-side applications, asynchronous processing is recommended.
+
+```csharp
+// Open iCalendar file
+using var strReader = new StreamReader("c:\\input.ics");
+
+// Create iCalendar reader
+var icsReader = new IcsReader(strReader);
+
+// Parse all calendars
+await foreach (var icsCalendar in icsReader.ReadAsync())
+{
+	// Iterate through all events
+    foreach (var icsEvent in icsCalendar.EventList)
+    {
+		Console.WriteLine($"UID: {icsEvent.Uid.Value}");
+		Console.WriteLine($"SUMMARY: {icsEvent.Summary.Value}");
+		Console.WriteLine($"DTSTART: {icsEvent.Start.ValueAsDateTime}");
+		Console.WriteLine($"DTEND: {icsEvent.End.ValueAsDateTime}");
+    }
+}
+```
+
+Not all iCalendar properties are mandatory. Always use `null` checks when accessing optional fields.
+
+Example:
+
+```csharp
+if (icsEvent.Location != null)
+{
+    Console.WriteLine(icsEvent.Location.Value);
+}
+```
+
+or:
+
+```csharp
+Console.WriteLine(icsEvent.Location?.Value);
 ```
